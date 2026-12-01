@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-AR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Probá Dispatch Station de UBEEstation con una central ficticia.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Dispatch Station · UBEEstation Demo</title>
+  <link rel="icon" type="image/png" href="./ubee.png">
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./station.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="top">
+    <div class="shell top-inner demo-header">
+      <a class="brand demo-brand" href="#despacho"><img src="./ubee.png" width="34" height="34" alt="">UBEEstation</a>
+      <span class="badge demo-mark">DEMO</span>
+      <nav class="demo-nav" aria-label="Principal">
+        <a class="quiet" href="#despacho">Despacho</a>
+        <a class="quiet" href="#reservas">Reservas</a>
+        <a class="quiet" href="#historial">Historial</a>
+        <a class="quiet" href="#analytics">Analytics</a>
+      </nav>
+      <div class="session">
+        <button type="button" class="quiet" id="theme" aria-pressed="false">Tema oscuro</button>
+        <button type="button" class="quiet" data-action="reset">Restaurar demo</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="contenido" tabindex="-1">
+    <p class="alert" id="notice" role="alert" hidden></p>
+    <div id="workspace"></div>
+    <noscript>Activá JavaScript para usar la demo en este navegador.</noscript>
+  </main>
+  <dialog class="panel station-dialog" id="editor" aria-labelledby="editor-title">
+    <header><h2 id="editor-title"></h2><button class="quiet" type="button" id="dismiss">Cerrar</button></header>
+    <p class="alert" id="editor-error" role="alert" hidden></p>
+    <form class="stack" id="fields"></form>
+  </dialog>
+</body>
+</html>
