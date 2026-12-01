@@ -11,7 +11,48 @@
 .demo-small-table { min-width: 640px; }
 .demo-dashboard .metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); }
 .demo-dialog-actions { margin-top: 6px; }
-@media (max-width: 750px) {
-  .demo-header { padding-block: 8px; }
-  .demo-nav { order: 2; width: 100%; }
+@media (max-width: 768px), (max-width: 1000px) and (pointer: coarse) {
+  .demo-header {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 2px 5px;
+    padding-block: 4px;
+  }
+  .demo-brand { gap: 5px; min-height: 44px; font-size: .88rem; }
+  .demo-brand img { width: 28px; height: 28px; }
+  .demo-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .demo-header .session {
+    grid-column: 3;
+    grid-row: 1;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 2px;
+    margin-inline-start: 0;
+  }
+  .demo-header .quiet, #workspace :is(button, input, select), #editor :is(button, input, select) {
+    min-height: 44px;
+  }
+  .demo-header .quiet { padding: 4px; min-width: 44px; font-size: .8rem; }
+  #workspace :is(input, select), #editor :is(input, select) { font-size: 16px; }
+  .station-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 188px), 1fr));
+    grid-auto-rows: auto;
+    align-items: start;
+  }
+  .station-unit { scroll-margin-top: 110px; }
+  .station-card-body {
+    flex: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+  }
+  .station-card-body [data-card-home] { min-height: 0; }
+  .table-wrap { max-width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+  .demo-chart-panels > * { min-width: 0; }
+  #editor { max-height: calc(100dvh - 16px); overscroll-behavior-y: contain; }
 }
